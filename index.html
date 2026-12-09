@@ -84,7 +84,7 @@ for(let side=0;side<2;side++){
 }
 const loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
 loader.load(SHEET,tex=>{tex.colorSpace=THREE.SRGBColorSpace;buildWall(tex)},undefined,()=>{console.warn("Artwork image failed to load; building gallery with local poster artwork.");buildWall(null)});
-setTimeout(()=>$("#veil").style.opacity=0,200)});resize();animate(0)}
+setTimeout(()=>$("#veil").style.opacity=0,200);resize();animate(0)}
 function resize(){if(!renderer)return;renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<innerHeight?70:56;camera.updateProjectionMatrix()}
 function animate(t){requestAnimationFrame(animate);const dt=Math.min(.05,(t-(last||t))/1000);last=t;if(focused===null){if(matchMedia("(prefers-reduced-motion:reduce)").matches)th=target;else th+=(target-th)*(1-Math.exp(-dt/.36));pose(th,small()?15.4:15.6,small()?-.42:-.30,small()?1.9:1.92,small()?-.1:-.12)}renderer.render(scene,camera)}
 raycaster=new THREE.Raycaster();mouse=new THREE.Vector2();function hit(e){const r=$("#scene").getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);raycaster.setFromCamera(mouse,camera);return raycaster.intersectObjects(wallGroups)[0]}
